@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_approval_root" name="Approval Workflows" sequence="45"
+              web_icon="octaverse_approval_workflows,static/description/icon.png"/>
+    <menuitem id="menu_approval_mine" name="My Approvals" parent="menu_approval_root" action="action_approval_request_mine" sequence="1"/>
+    <menuitem id="menu_approval_all" name="All Requests" parent="menu_approval_root" action="action_approval_request_all" sequence="2"/>
+    <menuitem id="menu_approval_delegation" name="Delegations" parent="menu_approval_root" action="action_approval_delegation" sequence="3"/>
+    <menuitem id="menu_approval_reporting" name="Reporting" parent="menu_approval_root" sequence="20"/>
+    <menuitem id="menu_approval_report_requests" name="Requests" parent="menu_approval_reporting" action="action_approval_request_analysis" sequence="1"/>
+    <menuitem id="menu_approval_report_decisions" name="Decisions" parent="menu_approval_reporting" action="action_approval_decision_analysis" sequence="2"/>
+    <menuitem id="menu_approval_config" name="Configuration" parent="menu_approval_root" sequence="30" groups="group_approval_manager"/>
+    <menuitem id="menu_approval_workflows" name="Workflows" parent="menu_approval_config" action="action_approval_workflow" sequence="1"/>
+</odoo>

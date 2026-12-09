@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_partner_form_bank_change" model="ir.ui.view">
+        <field name="name">res.partner.form.bank.change</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_open_bank_changes" type="object" class="oe_stat_button" icon="fa-shield"
+                        groups="account.group_account_invoice" invisible="not bank_change_count">
+                    <field name="bank_change_count" widget="statinfo" string="Bank Changes"/>
+                </button>
+            </xpath>
+        </field>
+    </record>
+</odoo>

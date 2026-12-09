@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_move_form_bank_change" model="ir.ui.view">
+        <field name="name">account.move.form.bank.change</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_bank_id']" position="after">
+                <field name="bank_change_request_id" invisible="not bank_change_request_id"
+                       groups="account.group_account_invoice"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_account_payment_search_bank_change" model="ir.ui.view">
+        <field name="name">account.payment.search.bank.change</field>
+        <field name="model">account.payment</field>
+        <field name="inherit_id" ref="account.view_account_payment_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <filter name="bank_change_hold" string="On Bank Hold" domain="[('bank_change_hold', '=', True)]"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_account_payment_form_bank_change" model="ir.ui.view">
+        <field name="name">account.payment.form.bank.change</field>
+        <field name="model">account.payment</field>
+        <field name="inherit_id" ref="account.view_account_payment_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="before">
+                <div class="alert alert-danger mb-0" role="alert" invisible="not bank_change_hold">
+                    <strong>On hold:</strong> <field name="bank_change_hold_reason" readonly="1"/>.
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_account_payment_list_bank_change" model="ir.ui.view">
+        <field name="name">account.payment.list.bank.change</field>
+        <field name="model">account.payment</field>
+        <field name="inherit_id" ref="account.view_account_payment_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//list" position="inside">
+                <field name="bank_change_hold_reason" string="Hold" optional="hide"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_bank_change_held_payments" model="ir.actions.act_window">
+        <field name="name">Payments on Bank Hold</field>
+        <field name="res_model">account.payment</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('payment_type', '=', 'outbound')]</field>
+        <field name="context">{'search_default_bank_change_hold': 1, 'default_payment_type': 'outbound'}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No payments on hold</p>
+            <p>Draft payments to a bank account that isn't verified, is waiting for approval, or was approved within the hold period appear here.</p>
+        </field>
+    </record>
+</odoo>

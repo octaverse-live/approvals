@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="group_approval_manager" model="res.groups">
+        <field name="name">Approval Manager</field>
+        <field name="comment">Sets up approval workflows, sees every request and manages delegations.</field>
+        <field name="implied_by_ids" eval="[Command.link(ref('base.group_system'))]"/>
+    </record>
+</odoo>

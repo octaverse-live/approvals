@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="mail_template_bank_change_notice" model="mail.template">
+        <field name="name">Bank Change Control: notice to the partner</field>
+        <field name="model_id" ref="model_bank_change_request"/>
+        <field name="subject">Your bank details with {{ object.company_id.name }} were changed</field>
+        <field name="email_from">{{ (object.company_id.email_formatted or user.email_formatted) }}</field>
+        <field name="auto_delete" eval="False"/>
+        <field name="body_html" type="html">
+<div style="font-family:Arial,sans-serif;font-size:14px;color:#111827">
+    <p>Hello,</p>
+    <p>On <t t-out="format_date(object.requested_on)"/>, the bank account we use to pay
+        <b t-out="object.partner_id.name"/> was changed in our records to an account ending in
+        <b t-out="object._last4()"/>.</p>
+    <p>If you asked for this change, there's nothing to do: we will confirm it with you by phone before any payment.</p>
+    <p><b>If you didn't ask for it</b>, please call us right away<t t-if="object.company_id.phone"> on
+        <b t-out="object.company_id.phone"/></t>, or reply to this email. Someone may be trying to divert your payments.</p>
+    <p>Reference: <t t-out="object.name"/></p>
+    <p style="color:#6b7280">This notice goes to the contacts we had on file before the change.</p>
+    <p><t t-out="object.company_id.name"/></p>
+</div>
+        </field>
+    </record>
+</odoo>

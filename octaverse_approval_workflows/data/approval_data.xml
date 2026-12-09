@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="mail_activity_type_approval" model="mail.activity.type">
+        <field name="name">Approval</field>
+        <field name="icon">approval</field>
+        <field name="delay_count">0</field>
+        <field name="sequence">3</field>
+    </record>
+
+    <record id="ir_cron_approval_reminders" model="ir.cron">
+        <field name="name">Approval Workflows: reminders and escalation</field>
+        <field name="model_id" ref="model_approval_workflow_request"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_reminders()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">hours</field>
+        <field name="active" eval="True"/>
+    </record>
+</odoo>

@@ -1,0 +1,15 @@
+id,name,model_id,group_id/id,operation,domain
+access_approval_workflow_user,approval.workflow user,approval.workflow,base.group_user,r,
+access_approval_workflow_manager,approval.workflow manager,approval.workflow,group_approval_manager,crud,
+access_approval_workflow_step_user,approval.workflow.step user,approval.workflow.step,base.group_user,r,
+access_approval_workflow_step_manager,approval.workflow.step manager,approval.workflow.step,group_approval_manager,crud,
+access_approval_request_user,approval.workflow.request user,approval.workflow.request,base.group_user,r,"[('access_user_ids', 'in', [user.id])]"
+access_approval_request_manager,approval.workflow.request manager,approval.workflow.request,group_approval_manager,r,
+approval_request_company_rule,Approval request multi-company,approval.workflow.request,,crud,"[('company_id', 'in', company_ids)]"
+access_approval_decision_user,approval.workflow.decision user,approval.workflow.decision,base.group_user,r,"[('request_id.access_user_ids', 'in', [user.id])]"
+access_approval_decision_manager,approval.workflow.decision manager,approval.workflow.decision,group_approval_manager,r,
+approval_decision_company_rule,Approval decision multi-company,approval.workflow.decision,,crud,"[('company_id', 'in', company_ids)]"
+access_approval_delegation_user,approval.workflow.delegation own,approval.workflow.delegation,base.group_user,crud,"[('user_id', '=', user.id)]"
+access_approval_delegation_delegate,approval.workflow.delegation delegate,approval.workflow.delegation,base.group_user,r,"[('delegate_id', '=', user.id)]"
+access_approval_delegation_manager,approval.workflow.delegation manager,approval.workflow.delegation,group_approval_manager,crud,
+access_approval_reject_user,approval.workflow.reject user,approval.workflow.reject,base.group_user,cru,

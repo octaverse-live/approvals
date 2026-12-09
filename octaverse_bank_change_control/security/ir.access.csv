@@ -1,0 +1,10 @@
+id,name,model_id,group_id/id,operation,domain
+access_bank_change_request_readonly,bank.change.request readonly,bank.change.request,account.group_account_readonly,r,
+access_bank_change_request,bank.change.request invoicing,bank.change.request,account.group_account_invoice,cru,
+bank_change_request_comp_rule,Bank change request multi-company,bank.change.request,,crud,"[('company_id', 'in', company_ids)]"
+access_bank_change_verification_readonly,bank.change.verification readonly,bank.change.verification,account.group_account_readonly,r,
+access_bank_change_verification,bank.change.verification invoicing,bank.change.verification,account.group_account_invoice,cr,
+access_bank_change_verify,bank.change.verify invoicing,bank.change.verify,account.group_account_invoice,crud,
+access_bank_change_payment_report,bank.change.payment.report invoicing,bank.change.payment.report,account.group_account_invoice,r,
+access_bank_change_payment_report_ro,bank.change.payment.report readonly,bank.change.payment.report,account.group_account_readonly,r,
+bank_change_payment_report_comp_rule,Bank change payment report multi-company,bank.change.payment.report,,r,"[('company_id', 'in', company_ids)]"

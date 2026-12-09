@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="approval_workflow_reject_form" model="ir.ui.view">
+        <field name="name">approval.workflow.reject.form</field>
+        <field name="model">approval.workflow.reject</field>
+        <field name="arch" type="xml">
+            <form string="Reject">
+                <field name="request_ids" invisible="1"/>
+                <p class="text-muted">The requester sees this reason in the document's chatter.</p>
+                <field name="reason" placeholder="Why are you rejecting this? e.g. Over budget, get a second quote." nolabel="1"/>
+                <footer>
+                    <button name="action_confirm" string="Reject" type="object" class="btn-danger" data-hotkey="q"/>
+                    <button string="Discard" special="cancel" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_approval_reject_wizard" model="ir.actions.act_window">
+        <field name="name">Reject</field>
+        <field name="res_model">approval.workflow.reject</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

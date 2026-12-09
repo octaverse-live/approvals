@@ -1,0 +1,28 @@
+{
+    "name": "Octaverse Bank Change Control",
+    "summary": "Stop payments to fraudulent bank accounts: every new or changed bank account is verified by call-back "
+    "and approved by a second person before any money can go there",
+    "version": "20.0.1.0.0",
+    "category": "Accounting/Accounting",
+    "license": "LGPL-3",
+    "author": "Octaverse",
+    "maintainer": "Octaverse",
+    "website": "https://octaverse.live/knowledge-hub/odoo-vendor-bank-account-change-fraud",
+    "support": "support@octaverse.live",
+    "depends": ["account", "mail"],
+    "data": [
+        "security/ir.access.csv",
+        "data/mail_template_data.xml",
+        "views/bank_change_request_views.xml",
+        "views/res_partner_bank_views.xml",
+        "views/res_partner_views.xml",
+        "views/account_move_views.xml",
+        "views/res_config_settings_views.xml",
+        "report/bank_change_payment_report_views.xml",
+        "views/menus.xml",
+    ],
+    "post_init_hook": "_post_init_baseline",
+    "images": ["static/description/banner.png"],
+    "installable": True,
+    "application": False,
+}

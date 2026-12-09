@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_bank_change_request" name="Bank Changes" parent="account.menu_finance_payables"
+              action="action_bank_change_request" sequence="25" groups="account.group_account_invoice,account.group_account_readonly"/>
+    <menuitem id="menu_bank_change_held_payments" name="Payments on Bank Hold" parent="account.menu_finance_payables"
+              action="action_bank_change_held_payments" sequence="26" groups="account.group_account_invoice"/>
+    <menuitem id="menu_bank_change_payment_report" name="Payments After a Bank Change"
+              parent="account.account_reports_management_menu" action="action_bank_change_payment_report"
+              sequence="40" groups="account.group_account_invoice,account.group_account_readonly"/>
+</odoo>

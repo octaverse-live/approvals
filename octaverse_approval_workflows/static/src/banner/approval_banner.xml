@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="octaverse_approval_workflows.ApprovalBanner">
+        <div t-if="this.status" t-attf-class="o_approval_banner alert {{this.alertClass}} d-flex flex-wrap align-items-center gap-2 mb-0 rounded-0 border-0 border-bottom" role="status">
+            <div class="flex-grow-1">
+                <div class="fw-bold">
+                    <t t-if="this.status.state === 'preview'">
+                        <i class="oi oi-filled me-1" data-icon="verified_user"/> Needs approval when you click <t t-out="this.status.button"/>
+                    </t>
+                    <t t-elif="this.status.state === 'pending'">
+                        <i class="oi oi-filled me-1" data-icon="hourglass_top"/> Waiting for approval before <t t-out="this.status.button"/>
+                        <span class="fw-normal text-muted ms-1">· <t t-out="this.status.name"/> · requested by <t t-out="this.status.requested_by"/>, <t t-out="this.status.requested_on"/></span>
+                    </t>
+                    <t t-elif="this.status.state === 'approved'">
+                        <i class="oi oi-filled me-1" data-icon="check_circle"/> Approved
+                        <span class="fw-normal text-muted ms-1">· <t t-out="this.status.name"/></span>
+                        <span t-if="this.status.action_error" class="fw-normal text-danger ms-1">· <t t-out="this.status.button"/> couldn't run: <t t-out="this.status.action_error"/></span>
+                    </t>
+                    <t t-elif="this.status.state === 'rejected'">
+                        <i class="oi oi-filled me-1" data-icon="cancel"/> Rejected by <t t-out="this.status.rejected_by"/>:
+                        <span class="fw-normal">“<t t-out="this.status.reject_reason"/>”</span>
+                    </t>
+                    <t t-elif="this.status.state === 'voided'">
+                        <i class="oi oi-filled me-1" data-icon="warning"/> Approval voided:
+                        <span class="fw-normal"><t t-out="this.status.void_reason"/>. <t t-out="this.status.button"/> will ask for approval again.</span>
+                    </t>
+                </div>
+                <div class="d-flex flex-wrap align-items-center gap-1 mt-1 small">
+                    <t t-foreach="this.status.steps" t-as="step" t-key="step_index">
+                        <i t-if="!step_first" class="oi text-muted mx-1" data-icon="chevron_forward"/>
+                        <span class="o_approval_step text-nowrap" t-att-class="{'fw-bold': step.state === 'pending'}">
+                            <i t-attf-class="oi oi-filled me-1 {{this.stepIcon(step)[1]}}" t-att-data-icon="this.stepIcon(step)[0]"/>
+                            <t t-out="step.name"/>
+                            <span t-if="step.who" class="text-muted">: <t t-out="step.who"/></span>
+                            <span t-if="step.when" class="text-muted">, <t t-out="step.when"/></span>
+                        </span>
+                    </t>
+                </div>
+                <div t-if="this.status.state === 'pending' &amp;&amp; !this.status.can_decide &amp;&amp; this.status.hint" class="small text-muted mt-1">
+                    <t t-out="this.status.hint"/>
+                </div>
+            </div>
+            <div t-if="this.status.id" class="d-flex gap-2">
+                <t t-if="this.status.state === 'pending' &amp;&amp; this.status.can_decide">
+                    <button class="btn btn-primary btn-sm o_approval_approve" t-att-disabled="this.state.busy" t-on-click="() => this.approve()">
+                        <i class="oi me-1" data-icon="check"/>Approve
+                    </button>
+                    <button class="btn btn-secondary btn-sm o_approval_reject" t-att-disabled="this.state.busy" t-on-click="() => this.reject()">Reject</button>
+                </t>
+                <button class="btn btn-link btn-sm o_approval_open" t-on-click="() => this.openRequest()">Open request</button>
+            </div>
+        </div>
+    </t>
+</templates>

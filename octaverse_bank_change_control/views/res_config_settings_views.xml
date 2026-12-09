@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_bank_change" model="ir.ui.view">
+        <field name="name">res.config.settings.form.bank.change</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="account.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//block[@id='print_vendor_checks_setting_container']" position="after">
+                <block title="Bank Change Control" id="octaverse_bank_change_control">
+                    <setting id="bank_change_hold" string="Payment hold after approval"
+                             help="No payment goes to a newly approved account for this many hours: time for the real partner to react to the notice.">
+                        <field name="bank_change_hold_hours" class="o_light_label" style="width: 5rem"/> hours
+                    </setting>
+                    <setting id="bank_change_notify" string="Notify the partner"
+                             help="Email the partner's existing contacts when their bank details change, so a real vendor can object.">
+                        <field name="bank_change_notify_partner"/>
+                    </setting>
+                    <setting id="bank_change_dual" string="Second approver"
+                             help="When you owe the partner at least this amount, two different people must approve. 0 = never.">
+                        <field name="bank_change_dual_threshold" class="o_light_label" style="width: 8rem"/>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,217 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="bank_change_request_view_list" model="ir.ui.view">
+        <field name="name">bank.change.request.list</field>
+        <field name="model">bank.change.request</field>
+        <field name="arch" type="xml">
+            <list string="Bank Changes" create="0" decoration-muted="state in ('cancelled', 'rejected')">
+                <field name="name"/>
+                <field name="requested_on" widget="datetime" options="{'show_seconds': False}"/>
+                <field name="partner_id"/>
+                <field name="account_number"/>
+                <field name="change_type"/>
+                <field name="source" optional="show"/>
+                <field name="open_due" optional="show" sum="Total"/>
+                <field name="risk_level" widget="badge" decoration-danger="risk_level == 'high'"
+                       decoration-warning="risk_level == 'medium'" decoration-success="risk_level == 'low'"/>
+                <field name="requested_by" widget="many2one_avatar_user" optional="show"/>
+                <field name="verified_by" widget="many2one_avatar_user" optional="show"/>
+                <field name="approver_id" widget="many2one_avatar_user" optional="show"/>
+                <field name="state" widget="badge" decoration-info="state == 'to_verify'"
+                       decoration-warning="state == 'to_approve'" decoration-success="state == 'approved'"
+                       decoration-danger="state == 'rejected'"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="bank_change_request_view_form" model="ir.ui.view">
+        <field name="name">bank.change.request.form</field>
+        <field name="model">bank.change.request</field>
+        <field name="arch" type="xml">
+            <form string="Bank Change" create="0">
+                <header>
+                    <button name="action_verify" type="object" string="Verify by Call-Back" class="oe_highlight"
+                            invisible="state != 'to_verify'"/>
+                    <button name="action_approve" type="object" string="Approve" class="oe_highlight"
+                            invisible="not can_approve"/>
+                    <button name="action_reject" type="object" string="Reject" groups="account.group_validate_bank_account"
+                            invisible="state not in ('to_verify', 'to_approve')"
+                            confirm="Reject this change? A changed account goes back to its previous verified details."/>
+                    <button name="action_refresh_risk" type="object" string="Check Risk Again"
+                            invisible="state not in ('to_verify', 'to_approve')"/>
+                    <button name="action_cancel" type="object" string="Cancel"
+                            invisible="state not in ('to_verify', 'to_approve')"/>
+                    <field name="state" widget="statusbar" statusbar_visible="to_verify,to_approve,approved"/>
+                </header>
+                <div class="alert alert-danger mb-0" role="alert" invisible="risk_level != 'high' or state not in ('to_verify', 'to_approve')">
+                    <strong>High risk.</strong> Verify with extra care: call a number you already had, and ask the person to confirm the old account too.
+                </div>
+                <div class="alert alert-info mb-0" role="alert" invisible="state != 'to_verify'">
+                    No payment can go to this account until someone other than the requester calls the partner on a number already on file, and an approver signs off.
+                </div>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_bank" type="object" class="oe_stat_button" icon="fa-university"
+                                invisible="not bank_id">
+                            <div class="o_stat_info"><span class="o_stat_text">Bank Account</span></div>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Approved" bg_color="text-bg-success" invisible="state != 'approved'"/>
+                    <widget name="web_ribbon" title="Rejected" bg_color="text-bg-danger" invisible="state != 'rejected'"/>
+                    <widget name="web_ribbon" title="Cancelled" bg_color="text-bg-secondary" invisible="state != 'cancelled'"/>
+                    <div class="oe_title">
+                        <label for="name" string="Bank Change"/>
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="partner_id"/>
+                            <field name="bank_id"/>
+                            <field name="change_type"/>
+                            <field name="move_id" invisible="not move_id"/>
+                            <field name="previous_bank_id" invisible="change_type != 'bill_recipient'"/>
+                            <field name="source" readonly="state not in ('to_verify', 'to_approve')"/>
+                            <field name="phone_given" readonly="state != 'to_verify'" placeholder="A number that came with the request"/>
+                        </group>
+                        <group>
+                            <field name="risk_level" widget="badge" decoration-danger="risk_level == 'high'"
+                                   decoration-warning="risk_level == 'medium'" decoration-success="risk_level == 'low'"/>
+                            <field name="open_due"/>
+                            <field name="requested_by" widget="many2one_avatar_user"/>
+                            <field name="requested_on"/>
+                            <field name="hold_until" invisible="not hold_until"/>
+                            <field name="notified_to" invisible="not notified_to"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="can_approve" invisible="1"/>
+                            <field name="needs_two_approvals" invisible="1"/>
+                        </group>
+                    </group>
+                    <group string="Risk" invisible="not risk_notes">
+                        <field name="risk_notes" nolabel="1" colspan="2"/>
+                    </group>
+                    <group string="What Changed" invisible="not changes_html">
+                        <field name="changes_html" nolabel="1" colspan="2"/>
+                    </group>
+                    <notebook>
+                        <page string="Verification" name="verification">
+                            <field name="verification_ids">
+                                <list>
+                                    <field name="date"/>
+                                    <field name="method"/>
+                                    <field name="phone_number"/>
+                                    <field name="phone_source"/>
+                                    <field name="contact_name"/>
+                                    <field name="outcome" widget="badge" decoration-success="outcome == 'confirmed'"
+                                           decoration-danger="outcome == 'not_confirmed'"/>
+                                    <field name="verified_by" widget="many2one_avatar_user"/>
+                                    <field name="note" optional="show"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Approval" name="approval">
+                            <group>
+                                <group>
+                                    <field name="approver_id" widget="many2one_avatar_user"/>
+                                    <field name="approved_on"/>
+                                    <field name="approver2_id" widget="many2one_avatar_user" invisible="not needs_two_approvals and not approver2_id"/>
+                                    <field name="approved2_on" invisible="not approver2_id"/>
+                                </group>
+                                <group>
+                                    <field name="reject_reason" readonly="state not in ('to_verify', 'to_approve')"
+                                           placeholder="Required to reject"/>
+                                    <field name="rejected_by" invisible="not rejected_by"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Note" name="note">
+                            <field name="note" placeholder="What the partner said, documents received..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="bank_change_request_view_search" model="ir.ui.view">
+        <field name="name">bank.change.request.search</field>
+        <field name="model">bank.change.request</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="account_number"/>
+                <field name="requested_by"/>
+                <filter name="open" string="Open" domain="[('state', 'in', ('to_verify', 'to_approve'))]"/>
+                <filter name="to_verify" string="To Verify" domain="[('state', '=', 'to_verify')]"/>
+                <filter name="to_approve" string="To Approve" domain="[('state', '=', 'to_approve')]"/>
+                <separator/>
+                <filter name="high" string="High Risk" domain="[('risk_level', '=', 'high')]"/>
+                <filter name="mine" string="My Requests" domain="[('requested_by', '=', uid)]"/>
+                <filter name="no_baseline" string="Changes" domain="[('change_type', '!=', 'baseline')]"/>
+                <separator/>
+                <filter name="requested_on" string="Requested" date="requested_on"/>
+                <group>
+                    <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                    <filter name="group_partner" string="Partner" context="{'group_by': 'partner_id'}"/>
+                    <filter name="group_risk" string="Risk" context="{'group_by': 'risk_level'}"/>
+                    <filter name="group_type" string="Change" context="{'group_by': 'change_type'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="bank_change_request_view_pivot" model="ir.ui.view">
+        <field name="name">bank.change.request.pivot</field>
+        <field name="model">bank.change.request</field>
+        <field name="arch" type="xml">
+            <pivot string="Bank Changes">
+                <field name="risk_level" type="row"/>
+                <field name="state" type="col"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="action_bank_change_request" model="ir.actions.act_window">
+        <field name="name">Bank Changes</field>
+        <field name="res_model">bank.change.request</field>
+        <field name="view_mode">list,form,pivot</field>
+        <field name="context">{'search_default_open': 1, 'search_default_no_baseline': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No bank changes waiting</p>
+            <p>Every new or changed vendor, customer or employee bank account appears here, to be verified by call-back and approved by a second person before it can be paid.</p>
+        </field>
+    </record>
+
+    <record id="bank_change_verify_view_form" model="ir.ui.view">
+        <field name="name">bank.change.verify.form</field>
+        <field name="model">bank.change.verify</field>
+        <field name="arch" type="xml">
+            <form string="Verify by Call-Back">
+                <div class="alert alert-warning" role="alert">
+                    Call the partner on a number you <b>already had</b>, never one from the email or letter that asked for the change. Read back the new details and ask them to confirm.
+                </div>
+                <group>
+                    <group>
+                        <field name="request_id" readonly="1"/>
+                        <field name="partner_id"/>
+                        <field name="phones_on_file" string="Numbers on File"/>
+                    </group>
+                    <group>
+                        <field name="method"/>
+                        <field name="phone_number" invisible="method != 'callback'" required="method == 'callback'"/>
+                        <field name="phone_source" invisible="method != 'callback'" required="method == 'callback'"/>
+                        <field name="contact_name"/>
+                        <field name="outcome"/>
+                    </group>
+                </group>
+                <field name="note" placeholder="What they confirmed, questions asked..."/>
+                <footer>
+                    <button name="action_confirm" type="object" string="Save Verification" class="btn-primary"/>
+                    <button string="Cancel" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>
