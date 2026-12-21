@@ -36,12 +36,7 @@ Put any button behind approval: steps by amount, separation of duties, delegatio
 odoo-bin -d <database> -i <module> --test-tags /<module> --stop-after-init
 ```
 
-## Other free Odoo 20 apps by Octaverse
 
-- [Sales and credit apps for Odoo 20](https://github.com/octaverse-live/sales): credit limits, credit holds, late-payment interest, card surcharges and quote conversion tracking.
-- [Purchasing apps for Odoo 20](https://github.com/octaverse-live/purchase): competitive RFQs with bid comparison, and vendor bills recorded before the goods arrive.
-- [Security and audit apps for Odoo 20](https://github.com/octaverse-live/security): a tamper-evident audit log and a security auditor with 39 checks.
-- [Shipping and inventory apps for Odoo 20](https://github.com/octaverse-live/shipping): carrier rate shopping, EasyPost, dual units and offcuts, and multi-warehouse sourcing.
 
 ## Support
 
