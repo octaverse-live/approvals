@@ -107,16 +107,6 @@ odoo-bin -d <database> -i octaverse_bank_change_control --test-tags /octaverse_b
 
 20 automated tests, run on Odoo 20 Community and Enterprise.
 
-## More in this repository
-
-- **[Octaverse Approval Workflows](../octaverse_approval_workflows/)**: Put any button behind approval: steps by amount, separation of duties, delegation and escalation. Guide: [Multi-level approval workflows in Odoo 20](https://octaverse.live/knowledge-hub/odoo-approval-workflows).
-
-## Other free Odoo 20 apps by Octaverse
-
-- [Sales and credit apps for Odoo 20](https://github.com/octaverse-live/sales): credit limits, credit holds, late-payment interest, card surcharges and quote conversion tracking.
-- [Purchasing apps for Odoo 20](https://github.com/octaverse-live/purchase): competitive RFQs with bid comparison, and vendor bills recorded before the goods arrive.
-- [Security and audit apps for Odoo 20](https://github.com/octaverse-live/security): a tamper-evident audit log and a security auditor with 39 checks.
-- [Shipping and inventory apps for Odoo 20](https://github.com/octaverse-live/shipping): carrier rate shopping, EasyPost, dual units and offcuts, and multi-warehouse sourcing.
 
 ## Support
 

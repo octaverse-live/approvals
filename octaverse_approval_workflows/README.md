@@ -102,16 +102,6 @@ odoo-bin -d <database> -i octaverse_approval_workflows --test-tags /octaverse_ap
 
 25 automated tests, run on Odoo 20 Community and Enterprise.
 
-## More in this repository
-
-- **[Octaverse Bank Change Control](../octaverse_bank_change_control/)**: Stop payments to fraudulent bank accounts: call-back verification, four eyes and a payment hold. Guide: [Vendor bank account change fraud in Odoo 20](https://octaverse.live/knowledge-hub/odoo-vendor-bank-account-change-fraud).
-
-## Other free Odoo 20 apps by Octaverse
-
-- [Sales and credit apps for Odoo 20](https://github.com/octaverse-live/sales): credit limits, credit holds, late-payment interest, card surcharges and quote conversion tracking.
-- [Purchasing apps for Odoo 20](https://github.com/octaverse-live/purchase): competitive RFQs with bid comparison, and vendor bills recorded before the goods arrive.
-- [Security and audit apps for Odoo 20](https://github.com/octaverse-live/security): a tamper-evident audit log and a security auditor with 39 checks.
-- [Shipping and inventory apps for Odoo 20](https://github.com/octaverse-live/shipping): carrier rate shopping, EasyPost, dual units and offcuts, and multi-warehouse sourcing.
 
 ## Support
 
